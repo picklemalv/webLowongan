@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Cari Lowongan Kerja</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Cari Lowongan Kerja</h1>
+
+  <div class="kotak">
+    <h2>Data</h2>
+    <p>Upload CSV (kolom job_id, title, company_name):
+      <input type="file" id="fileCsv" accept=".csv"></p>
+    <p id="infoData">Belum ada data.</p>
+  </div>
+
+  <div class="kotak">
+    <h2>Cari berdasarkan job_id</h2>
+    <select id="algo">
+      <option value="linear">Linear Search (iteratif)</option>
+      <option value="binary">Binary Search (rekursif)</option>
+    </select>
+    <input type="text" id="jobId" placeholder="masukkan job_id">
+    <button id="tombolCari">Cari</button>
+    <div id="hasil"></div>
+  </div>
+
+  <div class="kotak">
+    <h2>Pengujian (n = 100 sampai 1000)</h2>
+    <button id="tombolUji">Jalankan pengujian</button>
+    <p id="infoUji"></p>
+    <canvas id="grafikBest" width="600" height="300"></canvas>
+    <canvas id="grafikAvg" width="600" height="300"></canvas>
+    <canvas id="grafikWorst" width="600" height="300"></canvas>
+  </div>
+
+  <script src="graph.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
