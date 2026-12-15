@@ -121,3 +121,38 @@ function gambarGrafik(idCanvas, judul, xs, linear, binary) {
     g.fillStyle = "black"; g.fillText(banding, tx, y0 + 3 * tinggiBaris + 15);
   }
 }
+
+function ukur(algo, arr, ambilTarget) {
+  var ulang = 5000;
+  var mulai = performance.now();
+  for (var i = 0; i < ulang; i++) algo(arr, ambilTarget(i));
+  return (performance.now() - mulai) / ulang * 1000;
+}
+
+document.getElementById("tombolUji").onclick = function () {
+  if (data.length < 1000) { alert("Data kurang dari 1000, upload CSV dulu"); return; }
+  var ukuran = [100, 200, 400, 600, 800, 1000];
+  var linBest = [], linAvg = [], linWorst = [];
+  var binBest = [], binAvg = [], binWorst = [];
+
+  for (var k = 0; k < ukuran.length; k++) {
+    var n = ukuran[k];
+    var acak = data.slice(0, n);
+    var urut = acak;
+    var tengah = urut[Math.floor((n - 1) / 2)].job_id;
+
+    linBest.push(ukur(linearSearch, acak, function (i) { return acak[0].job_id; }));
+    binBest.push(ukur(binarySearch, urut, function (i) { return tengah; }));
+
+    linAvg.push(ukur(linearSearch, acak, function (i) { return acak[i % n].job_id; }));
+    binAvg.push(ukur(binarySearch, urut, function (i) { return urut[i % n].job_id; }));
+
+    linWorst.push(ukur(linearSearch, acak, function (i) { return -1; }));
+    binWorst.push(ukur(binarySearch, urut, function (i) { return -1; }));
+  }
+
+  gambarGrafik("grafikBest", "Best case", ukuran, linBest, binBest);
+  gambarGrafik("grafikAvg", "Average case", ukuran, linAvg, binAvg);
+  gambarGrafik("grafikWorst", "Worst case", ukuran, linWorst, binWorst);
+  document.getElementById("infoUji").textContent = "Selesai. Merah = Linear, biru = Binary.";
+};

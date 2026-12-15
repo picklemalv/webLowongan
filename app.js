@@ -1,6 +1,5 @@
-var data = [];       
-var dataUrut = [];   
-var langkah = 0;     
+var data = [];
+var langkah = 0;
 
 
 function bacaCSV(teks) {
@@ -30,7 +29,6 @@ document.getElementById("fileCsv").onchange = function (e) {
       if (baris[0][i] == "company_name") kPt = i;
     }
     data = [];
-    dataUrut = [];
     for (var i = 1; i < baris.length; i++) {
       var id = Number(baris[i][kId]);
       if (isNaN(id) || baris[i][kId] == "") continue;
@@ -39,23 +37,6 @@ document.getElementById("fileCsv").onchange = function (e) {
     document.getElementById("infoData").textContent = "Jumlah lowongan: " + data.length;
   });
 };
-
-
-function mergeSort(arr) {
-  if (arr.length <= 1) return arr;
-  var tengah = Math.floor(arr.length / 2);
-  var kiri = mergeSort(arr.slice(0, tengah));
-  var kanan = mergeSort(arr.slice(tengah));
-  var hasil = [];
-  var i = 0, j = 0;
-  while (i < kiri.length && j < kanan.length) {
-    if (kiri[i].job_id <= kanan[j].job_id) { hasil.push(kiri[i]); i++; }
-    else { hasil.push(kanan[j]); j++; }
-  }
-  while (i < kiri.length) { hasil.push(kiri[i]); i++; }
-  while (j < kanan.length) { hasil.push(kanan[j]); j++; }
-  return hasil;
-}
 
 
 function linearSearch(arr, id) {
@@ -69,7 +50,7 @@ function linearSearch(arr, id) {
 
 
 function binarySearch(arr, id, kiri, kanan) {
-  if (kiri == undefined) {   
+  if (kiri == undefined) {
     kiri = 0;
     kanan = arr.length - 1;
     langkah = 0;
@@ -92,11 +73,6 @@ document.getElementById("tombolCari").onclick = function () {
   var id = Number(document.getElementById("jobId").value);
 
   var arr = data;
-  if (pilihan == "binary") {
-    if (dataUrut.length == 0) dataUrut = mergeSort(data);
-    arr = dataUrut;
-  }
-
   var index = algoritma[pilihan](arr, id);
 
   var hasil = document.getElementById("hasil");
@@ -108,40 +84,3 @@ document.getElementById("tombolCari").onclick = function () {
 };
 
 
-
-
-
-function ukur(algo, arr, ambilTarget) {
-  var ulang = 5000;
-  var mulai = performance.now();
-  for (var i = 0; i < ulang; i++) algo(arr, ambilTarget(i));
-  return (performance.now() - mulai) / ulang * 1000;   
-}
-
-document.getElementById("tombolUji").onclick = function () {
-  if (data.length < 1000) { alert("Data kurang dari 1000, upload CSV dulu"); return; }
-  var ukuran = [100, 200, 400, 600, 800, 1000];
-  var linBest = [], linAvg = [], linWorst = [];
-  var binBest = [], binAvg = [], binWorst = [];
-
-  for (var k = 0; k < ukuran.length; k++) {
-    var n = ukuran[k];
-    var acak = data.slice(0, n);
-    var urut = mergeSort(acak);
-    var tengah = urut[Math.floor((n - 1) / 2)].job_id;
-
-    linBest.push(ukur(linearSearch, acak, function (i) { return acak[0].job_id; }));
-    binBest.push(ukur(binarySearch, urut, function (i) { return tengah; }));
-
-    linAvg.push(ukur(linearSearch, acak, function (i) { return acak[i % n].job_id; }));
-    binAvg.push(ukur(binarySearch, urut, function (i) { return urut[i % n].job_id; }));
-
-    linWorst.push(ukur(linearSearch, acak, function (i) { return -1; }));
-    binWorst.push(ukur(binarySearch, urut, function (i) { return -1; }));
-  }
-
-  gambarGrafik("grafikBest", "Best case", ukuran, linBest, binBest);
-  gambarGrafik("grafikAvg", "Average case", ukuran, linAvg, binAvg);
-  gambarGrafik("grafikWorst", "Worst case", ukuran, linWorst, binWorst);
-  document.getElementById("infoUji").textContent = "Selesai. Merah = Linear, biru = Binary.";
-};
