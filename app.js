@@ -67,6 +67,10 @@ function binarySearch(arr, id, kiri, kanan) {
 var algoritma = { linear: linearSearch, binary: binarySearch };
 
 
+//===== SEARCH DAN GRAPHIC MASIH DI PISAH =======
+
+/*
+
 document.getElementById("tombolCari").onclick = function () {
   if (data.length == 0) { alert("Upload CSV dulu"); return; }
   var pilihan = document.getElementById("algo").value;
@@ -83,4 +87,36 @@ document.getElementById("tombolCari").onclick = function () {
   }
 };
 
+*/
 
+
+
+// ====== YANG BAWAH INI PERCOBAAN DOANG VYN, PERCOBAAN OUTPUT RUNNING TIME GRAPHIC NYA BERDASARKAN JOB_ID YANG KITA SEARCH ========
+
+
+// ================ !!!! KALO LU MAU HAPUS HAPUS AJA SOALNYA MASIH ADA BUG/TIDAK SESUAI KEINGINAN !!!. TAPI KALO BISA COBA AJA DULU HEHEHEHE THANKS VYN !!!===================== -->
+
+
+//===== TAMBAHAN DI DRODOWN SEKARANG PUNYA OPSI BOTH =======
+
+document.getElementById("tombolCari").onclick = function () {
+  if (data.length == 0) { alert("Upload CSV dulu"); return; }
+  var pilihan = document.getElementById("algo").value;
+  var id = Number(document.getElementById("jobId").value);
+  var daftar = pilihan == "both" ? ["linear", "binary"] : [pilihan];
+
+  var teksHasil = [];
+  for (var k = 0; k < daftar.length; k++) {
+    var nama = daftar[k];
+    var mulai = performance.now();
+    var index = algoritma[nama](data, id);
+    var waktu = performance.now() - mulai;
+    var info = nama + ": " + (index >= 0
+      ? "Ditemukan " + data[index].title + " di " + data[index].company_name
+      : "Tidak ditemukan");
+    teksHasil.push(info + " | langkah: " + langkah + " | waktu: " + waktu.toFixed(5) + " ms");
+  }
+  document.getElementById("hasil").innerHTML = teksHasil.join("<br>");
+};
+
+// <!-- =====BATAS HAPUS ======= -->
