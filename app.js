@@ -66,6 +66,28 @@ function binarySearch(arr, id, kiri, kanan) {
 
 var algoritma = { linear: linearSearch, binary: binarySearch };
 
+document.getElementById("tombolCari").onclick = function () {
+  if (data.length == 0) { alert("Upload CSV dulu"); return; }
+  var pilihan = document.getElementById("algo").value;
+  var id = Number(document.getElementById("jobId").value);
+  var daftar = pilihan == "both" ? ["linear", "binary"] : [pilihan];
+
+  var teksHasil = [];
+  for (var k = 0; k < daftar.length; k++) {
+    var nama = daftar[k];
+    var mulai = performance.now();
+    var index = algoritma[nama](data, id);
+    var waktu = performance.now() - mulai;
+    var info = nama + ": " + (index >= 0
+      ? "Ditemukan " + data[index].title + " di " + data[index].company_name
+      : "Tidak ditemukan");
+    teksHasil.push(info + " | langkah: " + langkah + " | waktu: " + waktu.toFixed(5) + " ms");
+  }
+  document.getElementById("hasil").innerHTML = teksHasil.join("<br>");
+};
+
+
+
 
 //===== SEARCH DAN GRAPHIC MASIH DI PISAH =======
 
@@ -99,24 +121,6 @@ document.getElementById("tombolCari").onclick = function () {
 
 //===== TAMBAHAN DI DRODOWN SEKARANG PUNYA OPSI BOTH =======
 
-document.getElementById("tombolCari").onclick = function () {
-  if (data.length == 0) { alert("Upload CSV dulu"); return; }
-  var pilihan = document.getElementById("algo").value;
-  var id = Number(document.getElementById("jobId").value);
-  var daftar = pilihan == "both" ? ["linear", "binary"] : [pilihan];
 
-  var teksHasil = [];
-  for (var k = 0; k < daftar.length; k++) {
-    var nama = daftar[k];
-    var mulai = performance.now();
-    var index = algoritma[nama](data, id);
-    var waktu = performance.now() - mulai;
-    var info = nama + ": " + (index >= 0
-      ? "Ditemukan " + data[index].title + " di " + data[index].company_name
-      : "Tidak ditemukan");
-    teksHasil.push(info + " | langkah: " + langkah + " | waktu: " + waktu.toFixed(5) + " ms");
-  }
-  document.getElementById("hasil").innerHTML = teksHasil.join("<br>");
-};
 
 // <!-- =====BATAS HAPUS ======= -->

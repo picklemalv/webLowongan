@@ -15,6 +15,29 @@
     <p id="infoData">Belum ada data.</p>
   </div>
 
+
+  <!-- ===== TAMPILANNYA DI PERBAIKI, SEARCH & TABEL GRAPHIC DISATUKAN DALAM SATU KONTAINER BESAR ======= -->
+
+  <div class="kotak">
+    <h2>Cari berdasarkan job_id</h2>
+    <select id="algo">
+      <option value="linear">Linear Search (iteratif)</option>
+      <option value="binary">Binary Search (rekursif)</option>
+      <option value="both">Keduanya</option>
+    </select>
+    <input type="text" id="jobId" placeholder="masukkan job_id">
+    <button id="tombolCari">Cari</button>
+    <div id="hasil"></div>
+    <p id="infoUji"></p>
+    <canvas id="grafik" width="700" height="400"></canvas>
+  </div>
+
+  <script src="graph.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
 <!-- ===== SEARCH DAN GRAPHIC MASIH DI PISAH ======= -->
 
 <!--
@@ -50,28 +73,3 @@
 ==================== !!!! KALO LU MAU HAPUS HAPUS AJA SOALNYA MASIH ADA BUG/TIDAK SESUAI KEINGINAN !!!. TAPI KALO BISA COBA AJA DULU HEHEHEHE THANKS VYN !!!===================== -->
 
 
-<!-- ===== TAMPILANNYA DI PERBAIKI, SEARCH & TABEL GRAPHIC DISATUKAN DALAM SATU KONTAINER BESAR ======= -->
-
-  <div class="kotak">
-    <h2>Cari berdasarkan job_id</h2>
-    <select id="algo">
-      <option value="linear">Linear Search (iteratif)</option>
-      <option value="binary">Binary Search (rekursif)</option>
-      <option value="both">Keduanya</option>
-    </select>
-    <input type="text" id="jobId" placeholder="masukkan job_id">
-    <button id="tombolCari">Cari</button>
-    <div id="hasil"></div>
-    <p id="infoUji"></p>
-    <canvas id="grafik" width="700" height="400"></canvas>
-  </div>
-
-<!-- =====BATAS HAPUS ======= -->
-
-
-
-
-  <script src="graph.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
