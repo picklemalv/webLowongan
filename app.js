@@ -81,7 +81,7 @@ document.getElementById("tombolCari").onclick = function () {
     var info = nama + ": " + (index >= 0
       ? "Ditemukan " + data[index].title + " di " + data[index].company_name
       : "Tidak ditemukan");
-    teksHasil.push(info + " | langkah: " + langkah + " | waktu: " + waktu.toFixed(5) + " ms");
+    teksHasil.push(info + " | Iterasi: " + langkah + " | waktu: " + waktu.toFixed(5) + " ms");
   }
   document.getElementById("hasil").innerHTML = teksHasil.join("<br>");
 };
