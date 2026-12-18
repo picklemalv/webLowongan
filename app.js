@@ -75,13 +75,13 @@ document.getElementById("tombolCari").onclick = function () {
   var teksHasil = [];
   for (var k = 0; k < daftar.length; k++) {
     var nama = daftar[k];
-    var mulai = performance.now();
-    var index = algoritma[nama](data, id);
-    var waktu = performance.now() - mulai;
+    var index = algoritma[nama](data, id);        // hasil + isi variabel langkah
+    var jumlahLangkah = langkah;                  // simpan sebelum ukur() menimpa
+    var waktu = ukur(algoritma[nama], data, id);  // waktu rata-rata, aktual
     var info = nama + ": " + (index >= 0
       ? "Ditemukan " + data[index].title + " di " + data[index].company_name
       : "Tidak ditemukan");
-    teksHasil.push(info + " | Iterasi: " + langkah + " | waktu: " + waktu.toFixed(5) + " ms");
+    teksHasil.push(info + " | Iterasi: " + jumlahLangkah + " | waktu: " + waktu.toFixed(6) + " ms");
   }
   document.getElementById("hasil").innerHTML = teksHasil.join("<br>");
 };
@@ -89,7 +89,27 @@ document.getElementById("tombolCari").onclick = function () {
 
 
 
+
+
+
+
 //===== SEARCH DAN GRAPHIC MASIH DI PISAH =======
+
+/*
+
+
+
+*/
+
+
+
+// ====== YANG BAWAH INI PERCOBAAN DOANG VYN, PERCOBAAN OUTPUT RUNNING TIME GRAPHIC NYA BERDASARKAN JOB_ID YANG KITA SEARCH ========
+
+
+// ================ !!!! KALO LU MAU HAPUS HAPUS AJA SOALNYA MASIH ADA BUG/TIDAK SESUAI KEINGINAN !!!. TAPI KALO BISA COBA AJA DULU HEHEHEHE THANKS VYN !!!===================== -->
+
+
+//===== TAMBAHAN DI DRODOWN SEKARANG PUNYA OPSI BOTH =======
 
 /*
 
@@ -110,17 +130,5 @@ document.getElementById("tombolCari").onclick = function () {
 };
 
 */
-
-
-
-// ====== YANG BAWAH INI PERCOBAAN DOANG VYN, PERCOBAAN OUTPUT RUNNING TIME GRAPHIC NYA BERDASARKAN JOB_ID YANG KITA SEARCH ========
-
-
-// ================ !!!! KALO LU MAU HAPUS HAPUS AJA SOALNYA MASIH ADA BUG/TIDAK SESUAI KEINGINAN !!!. TAPI KALO BISA COBA AJA DULU HEHEHEHE THANKS VYN !!!===================== -->
-
-
-//===== TAMBAHAN DI DRODOWN SEKARANG PUNYA OPSI BOTH =======
-
-
 
 // <!-- =====BATAS HAPUS ======= -->
