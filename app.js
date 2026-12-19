@@ -58,9 +58,14 @@ function binarySearch(arr, id, kiri, kanan) {
   if (kiri > kanan) return -1;
   langkah++;
   var tengah = Math.floor((kiri + kanan) / 2);
-  if (arr[tengah].job_id == id) return tengah;
-  if (id < arr[tengah].job_id) return binarySearch(arr, id, kiri, tengah - 1);
-  return binarySearch(arr, id, tengah + 1, kanan);
+
+  if (arr[tengah].job_id == id) {
+    return tengah;
+  } else if (id < arr[tengah].job_id) {
+    return binarySearch(arr, id, kiri, tengah - 1);
+  } else {
+    return binarySearch(arr, id, tengah + 1, kanan);
+  }
 }
 
 
@@ -75,9 +80,9 @@ document.getElementById("tombolCari").onclick = function () {
   var teksHasil = [];
   for (var k = 0; k < daftar.length; k++) {
     var nama = daftar[k];
-    var index = algoritma[nama](data, id);        // hasil + isi variabel langkah
-    var jumlahLangkah = langkah;                  // simpan sebelum ukur() menimpa
-    var waktu = ukur(algoritma[nama], data, id);  // waktu rata-rata, aktual
+    var index = algoritma[nama](data, id);        
+    var jumlahLangkah = langkah;                  
+    var waktu = ukur(algoritma[nama], data, id);  
     var info = nama + ": " + (index >= 0
       ? "Ditemukan " + data[index].title + " di " + data[index].company_name
       : "Tidak ditemukan");
@@ -86,49 +91,3 @@ document.getElementById("tombolCari").onclick = function () {
   document.getElementById("hasil").innerHTML = teksHasil.join("<br>");
 };
 
-
-
-
-
-
-
-
-//===== SEARCH DAN GRAPHIC MASIH DI PISAH =======
-
-/*
-
-
-
-*/
-
-
-
-// ====== YANG BAWAH INI PERCOBAAN DOANG VYN, PERCOBAAN OUTPUT RUNNING TIME GRAPHIC NYA BERDASARKAN JOB_ID YANG KITA SEARCH ========
-
-
-// ================ !!!! KALO LU MAU HAPUS HAPUS AJA SOALNYA MASIH ADA BUG/TIDAK SESUAI KEINGINAN !!!. TAPI KALO BISA COBA AJA DULU HEHEHEHE THANKS VYN !!!===================== -->
-
-
-//===== TAMBAHAN DI DRODOWN SEKARANG PUNYA OPSI BOTH =======
-
-/*
-
-document.getElementById("tombolCari").onclick = function () {
-  if (data.length == 0) { alert("Upload CSV dulu"); return; }
-  var pilihan = document.getElementById("algo").value;
-  var id = Number(document.getElementById("jobId").value);
-
-  var arr = data;
-  var index = algoritma[pilihan](arr, id);
-
-  var hasil = document.getElementById("hasil");
-  if (index >= 0) {
-    hasil.textContent = "Ditemukan: " + arr[index].title + " di " + arr[index].company_name + " | langkah: " + langkah;
-  } else {
-    hasil.textContent = "Tidak ditemukan | langkah: " + langkah;
-  }
-};
-
-*/
-
-// <!-- =====BATAS HAPUS ======= -->
